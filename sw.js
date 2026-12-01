@@ -1,6 +1,6 @@
 // Service worker: guarda la app en caché para que funcione sin internet.
 // Al cambiar cualquier archivo, sube CACHE_VERSION para que los iPhones descarguen la nueva versión.
-const CACHE_VERSION = 'eto-toolkit-v3.13.0';
+const CACHE_VERSION = 'eto-toolkit-v3.13.1';
 
 const ASSETS = [
   './',
@@ -74,7 +74,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
+      // Solo borra cachés viejas de ETO Toolkit: Canto Pro (/musica/) comparte el dominio y tiene la suya.
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('eto-toolkit-') && k !== CACHE_VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -85,7 +86,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
+    caches.match(req, { ignoreSearch: true, cacheName: CACHE_VERSION }).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
         if (res.ok) {
