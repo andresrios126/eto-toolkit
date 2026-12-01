@@ -74,7 +74,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      // Solo borra cachés viejas de ETO Toolkit: Canto Pro (/musica/) comparte el dominio y tiene la suya.
+      // Solo borra cachés viejas de ETO Toolkit: otras apps del mismo dominio de GitHub Pages tienen las suyas.
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith('eto-toolkit-') && k !== CACHE_VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );

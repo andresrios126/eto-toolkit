@@ -1,8 +1,7 @@
 # Historial de cambios
 
-## v3.13.1 — Nueva app: Canto Pro
-- 🎙️ Nueva app independiente **Canto Pro** en `musica/` (curso de canto avanzado), publicada en `…/musica/`. Ver `musica/README.md`.
-- El service worker de ETO Toolkit ya no borra la caché de Canto Pro (solo las suyas, `eto-toolkit-*`).
+## v3.13.1 — Caché más segura
+- El service worker ya solo borra sus propias cachés (`eto-toolkit-*`). Antes borraba todas las del dominio, incluidas las de otras apps publicadas en la misma cuenta de GitHub Pages (por ejemplo, Canto Pro).
 
 ## v3.13.0 — Tiempo en el ranking
 - 🏆 Ranking: cada usuario muestra su tiempo en la app (⏱ 12 h 35 min) y hay una pestaña nueva **⏱ Tiempo** con el top 10 de quienes más la han usado.
