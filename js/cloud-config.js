@@ -6,3 +6,7 @@ export const CLOUD_CONFIG = {
   apiKey: 'AIzaSyDr9e013pG2ybcYntU38hgIFde2PYZOkp4',
   projectId: 'eto-toolkit',
 };
+
+// Cuentas con acceso a la sección privada "💡 Recomendaciones para mejorar la app".
+// Se guarda la huella SHA-256 del nombre de usuario en minúsculas (no el nombre), así no aparece en el código.
+export const ADMIN_USERS_SHA256 = [];

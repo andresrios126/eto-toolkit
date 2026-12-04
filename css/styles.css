@@ -800,3 +800,52 @@ a.chip.active { color: var(--on-accent); }
 .account .usage-line { text-align: left; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .grid3 .btn { padding-left: 6px; padding-right: 6px; font-size: 15px; }
+
+/* ---------- Habilidades de inglés: listening, speaking, reading, vocabulario ---------- */
+.level-chips .chip { text-decoration: none; }
+.dict-input { font-size: 18px; min-height: 90px; }
+.dict-score { font-size: 18px; margin: 0 0 8px; }
+.diff { font-size: 18px; line-height: 1.7; margin: 6px 0; overflow-wrap: anywhere; }
+.diff .d-ok { color: var(--ok-ink); font-weight: 700; }
+.diff .d-miss { color: var(--danger); font-weight: 700; text-decoration: underline wavy; text-underline-offset: 3px; }
+.d-extra { color: var(--warn); font-weight: 700; }
+.result-ok { border-left: 4px solid var(--ok); }
+.result-mid { border-left: 4px solid var(--warn); }
+.result-low { border-left: 4px solid var(--danger); }
+.skill-ring { width: 104px; height: 104px; margin: 4px auto 8px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; font-weight: 900; border: 8px solid var(--ok); color: var(--ok-ink); }
+.skill-ring.mid { border-color: var(--warn); color: var(--warn); }
+.skill-ring.low { border-color: var(--danger); color: var(--danger); }
+.speak-text { font-size: 22px; font-weight: 700; line-height: 1.4; margin: 4px 0 8px; }
+.mic-btn.listening { animation: pulse-mic 1s infinite; }
+@keyframes pulse-mic { 50% { opacity: .65; transform: scale(.98); } }
+.read-para { margin: 0; line-height: 1.7; font-size: 17px; }
+.reading .example-row { margin-bottom: 10px; }
+.q-read { margin: 0 0 10px; font-size: 17px; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.why { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.flash { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.flash-front { font-size: 30px; font-weight: 800; margin: 6px 0; overflow-wrap: anywhere; }
+.flash-back { width: 100%; border-top: 1px dashed var(--border); padding-top: 10px; }
+.flash-answer { font-size: 22px; font-weight: 700; color: var(--ok-ink); margin: 0 0 8px; }
+.flash-dir { justify-content: center; margin: 0 auto; }
+.track-switch { display: flex; margin: 0 0 12px; }
+.track-switch button { flex: 1; white-space: nowrap; }
+.track-card { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px 16px; margin-bottom: 12px; border-radius: 18px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; box-shadow: 0 4px 0 var(--border); }
+.track-card:active { transform: translateY(3px); box-shadow: none; }
+.track-icon { font-size: 40px; line-height: 1; }
+.track-text { display: flex; flex-direction: column; gap: 4px; }
+.track-text strong { font-size: 19px; }
+.track-text small { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.admin-card { border: 2px dashed var(--border); }
+.admin-card .term-row { margin: 0; }
+.admin-rec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.admin-rec-head strong { flex-basis: 100%; font-size: 17px; }
+.admin-rec.st-doing { border-left: 4px solid var(--warn); }
+.admin-rec.st-done { border-left: 4px solid var(--ok); opacity: .85; }
+.admin-rec.st-no { border-left: 4px solid var(--muted); opacity: .7; }
+.admin-note { margin-top: 10px; min-height: 0; font-size: 15px; }
+.admin-add { display: flex; gap: 8px; margin-bottom: 12px; }
+.admin-add .input { flex: 1; }
+.admin-filter { display: flex; margin-bottom: 12px; }
+.admin-filter button { flex: 1; }
+.danger-link { color: var(--danger); margin-top: 8px; }

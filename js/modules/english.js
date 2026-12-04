@@ -1,4 +1,4 @@
-// Sub-app de inglés general: tiempos verbales, verbos regulares e irregulares.
+// Sub-app de inglés general: tiempos verbales, verbos, habilidades (listening, speaking, reading, vocabulario) y ensayos.
 // Independiente del contenido ETO: su propio progreso (XP y nivel A1–C2).
 
 import { TENSES, TENSE_GROUPS, IRREGULAR, REGULAR, REGULAR_RULES, ED_SOUNDS, VERB_FORMS, ES_FORMS } from '../data/english.js';
@@ -8,6 +8,8 @@ import { h, toast, setHeader, UK_FLAG } from '../ui.js';
 import { rateControl } from '../components.js';
 import { runLesson, mc, makeMask, shuffle, pick, checkTyped } from './game.js';
 import { essayRoute, essaySummary } from './essay.js';
+import { skillsRoute, skillsSummary, SKILL_ROUTES } from './skills.js';
+import { getTrack, setTrack, trackChosen, TRACK_INFO } from './eng-track.js';
 
 const LEVELS = [[0, 'A1'], [150, 'A2'], [400, 'B1'], [800, 'B2'], [1400, 'C1'], [2200, 'C2']];
 
@@ -467,18 +469,49 @@ function runExam(root, exam) {
 
 // ---------- Vistas ----------
 
-async function viewHome(root) {
+// Al entrar por primera vez: elegir inglés general o marítimo (se puede cambiar después).
+function viewChooseTrack(root) {
   setHeader('Inglés', '#/');
+  const pickT = (t) => { setTrack(t); viewHome(root); };
+  const card = (t, desc) => h('button', { class: 'track-card', onclick: () => pickT(t) },
+    h('span', { class: 'track-icon' }, TRACK_INFO[t].icon),
+    h('span', { class: 'track-text' }, h('strong', {}, TRACK_INFO[t].label), h('small', {}, desc)));
+  root.replaceChildren(
+    h('section', { class: 'card center' },
+      h('h2', {}, '¿Qué inglés quieres practicar?'),
+      h('p', { class: 'muted' }, 'Los dos tienen los mismos niveles, de A1 a C1. Puedes cambiar cuando quieras desde arriba en Inglés.')),
+    card('general', 'Vida diaria, viajes, trabajo, salud, tecnología y opinión. Para cualquier persona.'),
+    card('maritime', 'Vida a bordo, máquinas, electricidad, seguridad, puerto y comunicaciones por radio.'),
+    h('p', { class: 'muted small center' }, 'Cambia el contenido de Listening, Speaking, Reading, Vocabulario y Ensayos. La gramática (tiempos verbales, verbos y exámenes) es la misma para los dos.'),
+  );
+}
+
+function trackSwitch(root) {
+  const cur = getTrack();
+  return h('div', { class: 'segmented track-switch', role: 'group', 'aria-label': 'Modalidad de inglés' },
+    ...Object.entries(TRACK_INFO).map(([t, info]) => h('button', {
+      class: t === cur ? 'active' : '', 'aria-pressed': String(t === cur),
+      onclick: () => { if (t !== cur) { setTrack(t); toast(`${info.icon} ${info.label}`); viewHome(root); } },
+    }, `${info.icon} ${info.short}`)));
+}
+
+async function viewHome(root) {
+  if (!trackChosen()) return viewChooseTrack(root);
+  setHeader('Inglés', '#/', `${TRACK_INFO[getTrack()].icon} ${TRACK_INFO[getTrack()].label}`);
   const p = await getProgress();
   const lv = level(p.xp);
   const done = TENSES.filter((t) => starsOf(p, t.id)).length;
   const next = TENSES.find((t) => !starsOf(p, t.id));
+  const sk = await skillsSummary();
+  const skillRow = (href, title, desc) => h('a', { class: 'term-row', href },
+    h('span', { class: 'term-main' }, h('strong', {}, title), h('span', { class: 'muted' }, desc)), h('span', {}, '›'));
 
   const tenseRow = (t) => h('a', { class: 'term-row', href: `#/ingles/t/${t.id}` },
     h('span', { class: 'term-main' }, h('strong', {}, t.name), h('span', { class: 'muted' }, t.es)),
     h('span', { class: 'stars' }, starStr(starsOf(p, t.id))));
 
   root.replaceChildren(
+    trackSwitch(root),
     h('div', { class: 'stats-bar' },
       h('button', { class: 'stat', onclick: () => toast('⭐ XP de inglés: 10 por acierto, 5 con pista. Es independiente del progreso ETO.') },
         h('span', { class: 'stat-val' }, '⭐ ', h('b', {}, p.xp)), h('span', { class: 'stat-label' }, 'XP')),
@@ -500,6 +533,12 @@ async function viewHome(root) {
       h('a', { class: 'btn btn-primary', href: '#/ingles/practica/mix' }, '⚡ Mixta'),
       h('a', { class: 'btn btn-secondary', href: '#/ingles/practica/quetiempo' }, '🕵️ ¿Qué tiempo es?'),
     ),
+    h('h2', { class: 'label' }, '🎯 Habilidades'),
+    h('div', { class: 'list' },
+      skillRow('#/ingles/dictado', '🎧 Listening · dictado', sk.dict),
+      skillRow('#/ingles/hablar', '🎤 Speaking · pronunciación', sk.speak),
+      skillRow('#/ingles/lectura', '📖 Reading · comprensión', sk.read),
+      skillRow('#/ingles/vocab', '🃏 Vocabulario con tarjetas', sk.vocab)),
     h('h2', { class: 'label' }, '✍️ Escritura'),
     h('div', { class: 'list' },
       h('a', { class: 'term-row', href: '#/ingles/ensayos' },
@@ -691,5 +730,6 @@ export async function englishRoute(root, parts) {
   if (parts[0] === 'examen' && parts[1]) return viewExamIntro(root, parts[1]);
   if (parts[0] === 'repaso' && parts[1]) return viewReview(root, parts[1]);
   if (/^ensayo/.test(parts[0] || '')) return essayRoute(root, parts);
+  if (SKILL_ROUTES.includes(parts[0])) return skillsRoute(root, parts);
   return viewHome(root);
 }

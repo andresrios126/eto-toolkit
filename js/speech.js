@@ -53,7 +53,7 @@ export function stop() {
 }
 
 // Lee uno o varios textos en secuencia. Devuelve una promesa que termina al acabar.
-export function speak(texts, lang = 'en-US') {
+export function speak(texts, lang = 'en-US', rate = null) {
   if (!speechSupported()) {
     alert('Tu navegador no soporta lectura en voz alta.');
     return Promise.resolve();
@@ -67,7 +67,7 @@ export function speak(texts, lang = 'en-US') {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang;
       if (voice && lang.startsWith('en')) u.voice = voice;
-      u.rate = RATES[rateKey];
+      u.rate = rate ?? RATES[rateKey];
       u.pitch = 1;
       if (i === list.length - 1) {
         u.onend = () => { onStateChange(false); resolve(); };

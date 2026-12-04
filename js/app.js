@@ -23,8 +23,9 @@ import { QUESTIONS } from './data/questions.js';
 import { TERMS } from './data/glossary.js';
 import { FAULTS } from './data/faults.js';
 import { DIAGRAMS } from './data/diagrams.js';
+import { adminRoute, adminHomeLink } from './modules/admin.js';
 
-const APP_VERSION = '3.13.0';
+const APP_VERSION = '3.15.0';
 
 const MODULES = [
   { key: 'juego', icon: '🎮', title: 'Juego', desc: 'Opción múltiple y escritura', cls: 'tile-game' },
@@ -33,7 +34,7 @@ const MODULES = [
   { key: 'glosario', icon: '📖', title: 'Glosario', desc: `${TERMS.length} términos EN ↔ ES`, cls: 'tile-gloss' },
   { key: 'fallas', icon: '🔧', title: 'Fallas', desc: `${FAULTS.length} casos de diagnóstico`, cls: 'tile-fault' },
   { key: 'guia', icon: '🧭', title: 'Guía visual', desc: `${DIAGRAMS.length} diagramas de referencia`, cls: 'tile-guide' },
-  { key: 'ingles', icon: '', svg: UK_FLAG, title: 'Inglés', desc: 'Tiempos verbales y verbos', cls: 'tile-eng' },
+  { key: 'ingles', icon: '', svg: UK_FLAG, title: 'Inglés', desc: 'General o marítimo, A1–C1', cls: 'tile-eng' },
   { key: 'ranking', icon: '🏆', title: 'Ranking', desc: 'Top 10 de usuarios', cls: 'tile-rank' },
 ];
 
@@ -67,6 +68,7 @@ async function viewHome() {
     h('a', { class: 'muted center small home-account', href: '#/ajustes' },
       getSession() ? `☁️ Sincronizado como ${getSession().username}` : cloudConfigured() ? '👤 Sin cuenta: el avance se guarda solo en este dispositivo (inicia sesión en ⚙️)' : 'Los datos se guardan en este dispositivo.'),
     usageLine(getSession() ? 'en todos tus dispositivos' : 'en este dispositivo'),
+    adminHomeLink(),
     h('p', { class: 'muted center small' }, `v${APP_VERSION}`),
   );
 }
@@ -408,6 +410,7 @@ async function route() {
     else if (mod === 'simulacro') cleanup = await mockRoute(root, rest);
     else if (mod === 'ingles') cleanup = await englishRoute(root, rest);
     else if (mod === 'ranking') cleanup = await rankingRoute(root, rest);
+    else if (mod === 'mejoras') await adminRoute(root);
     else if (mod === 'respaldo') viewBackup();
     else if (mod === 'ajustes' || mod === 'apariencia') viewSettings();
     else { location.hash = '#/'; return; }

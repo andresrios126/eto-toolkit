@@ -1,5 +1,17 @@
 # Historial de cambios
 
+## v3.15.0 — Inglés general o marítimo y recomendaciones privadas
+- Al entrar a **Inglés** por primera vez se elige **🌎 Inglés general** o **⚓ Inglés marítimo**, con los mismos niveles A1–C1. Se cambia en cualquier momento con el selector de arriba.
+- El inglés marítimo tiene su propio contenido: 60 frases de dictado y pronunciación, 10 lecturas (vida a bordo, simulacros, puerto, apagón, permiso de trabajo, fatiga, mantenimiento, buques autónomos, descarbonización) y 10 temas de vocabulario (120 palabras: partes del barco, tripulación y EPP, maniobra, seguridad, máquinas, electricidad, SMCP, reportes, normativa, navegación avanzada). Los ensayos siguen la misma modalidad. La gramática es común a las dos.
+- 💡 **Recomendaciones para mejorar la app**: sección al final del inicio, visible solo para la cuenta del dueño. Cada idea se marca como pendiente, en progreso, hecha o descartada, con notas propias e ideas nuevas.
+
+## v3.14.0 — Habilidades de inglés: listening, speaking, reading y vocabulario
+- 🎧 **Listening · dictado**: escuchas una frase (normal o 🐢 lento) y la escribes. Se marca palabra por palabra (verde = bien, rojo = falta o está mal), con la traducción. 12 frases por nivel (A1–C1), 8 por ronda. Acepta contracciones (I'm = I am), números en cifra y ortografía británica o americana.
+- 🎤 **Speaking · pronunciación**: lees la frase en voz alta y el micrófono muestra qué palabras se entendieron. Si el navegador no tiene reconocimiento de voz, se practica repitiendo y autocalificándose.
+- 📖 **Reading · comprensión**: 10 textos (2 por nivel) con audio por párrafo, traducción, vocabulario clave y 4 preguntas con explicación.
+- 🃏 **Vocabulario con tarjetas**: 10 temas (120 palabras con ejemplo) y repetición espaciada: lo que sabes vuelve en días, lo que fallas vuelve pronto. Modo inglés → español y español → inglés.
+- Todo suma XP de inglés (cuenta para el ranking) y se sincroniza con la cuenta.
+
 ## v3.13.0 — Tiempo en el ranking
 - 🏆 Ranking: cada usuario muestra su tiempo en la app (⏱ 12 h 35 min) y hay una pestaña nueva **⏱ Tiempo** con el top 10 de quienes más la han usado.
 - Requiere actualizar la regla `leaderboard` para permitir el campo `time` (ver MEJORAS.md). Mientras tanto el ranking sigue funcionando sin el tiempo.

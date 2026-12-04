@@ -5,6 +5,7 @@ import { TENSES } from '../data/english.js';
 import { getSetting, setSetting } from '../db.js';
 import { h, toast, setHeader } from '../ui.js';
 import { gradeEssay, countWords, TOPICS, usesWord } from './essay-grader.js';
+import { getTrack, setTrack } from './eng-track.js';
 
 const LEVEL_XP = [[0, 'A1'], [150, 'A2'], [400, 'B1'], [800, 'B2'], [1400, 'C1']];
 const HISTORY_MAX = 30;
@@ -45,9 +46,7 @@ function weakTenses(p) {
   return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([k]) => k);
 }
 
-const TRACK_KEY = 'eto-essay-track';
-function getTrack() { try { return localStorage.getItem(TRACK_KEY) === 'maritime' ? 'maritime' : 'general'; } catch (_) { return 'general'; } }
-function setTrack(t) { try { localStorage.setItem(TRACK_KEY, t); } catch (_) { /* sin almacenamiento */ } }
+// La modalidad (general / marítimo) es la misma que elige la persona al entrar a Inglés.
 const listHref = (level, track) => `#/ingles/ensayos/${level}/${track || 'general'}`;
 
 function makeChallenge(p, level, track, avoidId) {

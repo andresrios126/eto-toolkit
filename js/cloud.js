@@ -203,7 +203,22 @@ function mergeEnglish(a = {}, b = {}) {
     } : v;
   }
   return { ...a, ...b, xp: Math.max(a.xp || 0, b.xp || 0), lessons: mergeStars(a.lessons, b.lessons), exams, reviews: { ...(a.reviews || {}), ...(b.reviews || {}) },
-    essays: mergeEssays(a.essays, b.essays), essayBest: maxMap(a.essayBest, b.essayBest) };
+    essays: mergeEssays(a.essays, b.essays), essayBest: maxMap(a.essayBest, b.essayBest),
+    skills: mergeSkills(a.skills, b.skills), vocab: mergeVocab(a.vocab, b.vocab) };
+}
+
+// Mejores resultados de dictado, pronunciación y lectura: el mayor de cada copia.
+function mergeSkills(a = {}, b = {}) {
+  const out = {};
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) out[k] = maxMap(a[k], b[k]);
+  return out;
+}
+
+// Tarjetas de vocabulario: gana el repaso más reciente de cada palabra.
+function mergeVocab(a = {}, b = {}) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) if (!out[k] || (v.at || 0) > (out[k].at || 0)) out[k] = v;
+  return out;
 }
 
 function mergeEssays(a = [], b = []) {

@@ -1,6 +1,6 @@
 // Service worker: guarda la app en caché para que funcione sin internet.
 // Al cambiar cualquier archivo, sube CACHE_VERSION para que los iPhones descarguen la nueva versión.
-const CACHE_VERSION = 'eto-toolkit-v3.13.0';
+const CACHE_VERSION = 'eto-toolkit-v3.15.0';
 
 const ASSETS = [
   './',
@@ -28,6 +28,11 @@ const ASSETS = [
   './js/modules/english.js',
   './js/modules/ranking.js',
   './js/modules/essay.js',
+  './js/modules/skills.js',
+  './js/data/skills.js',
+  './js/data/skills-maritime.js',
+  './js/modules/eng-track.js',
+  './js/modules/admin.js',
   './js/modules/essay-grader.js',
   './js/data/essays.js',
   './js/data/essays-maritime.js',
