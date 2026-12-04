@@ -25,7 +25,7 @@ import { FAULTS } from './data/faults.js';
 import { DIAGRAMS } from './data/diagrams.js';
 import { adminRoute, adminHomeLink } from './modules/admin.js';
 
-const APP_VERSION = '3.16.0';
+const APP_VERSION = '3.16.1';
 
 const MODULES = [
   { key: 'juego', icon: '🎮', title: 'Juego', desc: 'Opción múltiple y escritura', cls: 'tile-game' },
@@ -35,6 +35,7 @@ const MODULES = [
   { key: 'fallas', icon: '🔧', title: 'Fallas', desc: `${FAULTS.length} casos de diagnóstico`, cls: 'tile-fault' },
   { key: 'guia', icon: '🧭', title: 'Guía visual', desc: `${DIAGRAMS.length} diagramas de referencia`, cls: 'tile-guide' },
   { key: 'ingles', icon: '', svg: UK_FLAG, title: 'Inglés', desc: 'General o marítimo, A1–C1', cls: 'tile-eng' },
+  { key: 'ingles/marlins', icon: '⚓', title: 'Test Marlins', desc: '21 unidades y examen final', cls: 'tile-marlins' },
   { key: 'ranking', icon: '🏆', title: 'Ranking', desc: 'Top 10 de usuarios', cls: 'tile-rank' },
 ];
 
