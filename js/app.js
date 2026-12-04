@@ -25,7 +25,7 @@ import { FAULTS } from './data/faults.js';
 import { DIAGRAMS } from './data/diagrams.js';
 import { adminRoute, adminHomeLink } from './modules/admin.js';
 
-const APP_VERSION = '3.15.0';
+const APP_VERSION = '3.16.0';
 
 const MODULES = [
   { key: 'juego', icon: '🎮', title: 'Juego', desc: 'Opción múltiple y escritura', cls: 'tile-game' },

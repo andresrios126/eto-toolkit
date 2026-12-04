@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## v3.16.0 — Preparación para el test Marlins
+- Nueva sección **⚓ Preparación Marlins** en Inglés: 21 unidades en 3 partes, siguiendo el temario de un curso elemental de inglés para marinos (presentarse, el trabajo, el barco, seguridad, cartas, direcciones, tiempo libre, acciones a bordo, comedor, emergencias, provisiones, comparar buques, personas, el tiempo, viajes pasados, incidentes, lesiones, mantenimiento, mensajes abreviados, mensajes y estilo indirecto, planes futuros).
+- Cada unidad: explicación de gramática, ejemplos con audio, 12 palabras de vocabulario con ejemplo, 🎮 juego de vocabulario (significado, traducción, escritura y escucha) y ✏️ ejercicios con explicación.
+- 📝 Repaso al final de cada parte (25 preguntas), 6 ✍️ ensayos con tema y número de palabras corregidos automáticamente, y 🏁 examen final de todo el curso por secciones (gramática, vocabulario, comprensión auditiva, tiempo y números, lectura), con 60 minutos, nota por sección y unidades para repasar.
+- Todo el contenido es original de la app (no se copia material del libro).
+
 ## v3.15.0 — Inglés general o marítimo y recomendaciones privadas
 - Al entrar a **Inglés** por primera vez se elige **🌎 Inglés general** o **⚓ Inglés marítimo**, con los mismos niveles A1–C1. Se cambia en cualquier momento con el selector de arriba.
 - El inglés marítimo tiene su propio contenido: 60 frases de dictado y pronunciación, 10 lecturas (vida a bordo, simulacros, puerto, apagón, permiso de trabajo, fatiga, mantenimiento, buques autónomos, descarbonización) y 10 temas de vocabulario (120 palabras: partes del barco, tripulación y EPP, maniobra, seguridad, máquinas, electricidad, SMCP, reportes, normativa, navegación avanzada). Los ensayos siguen la misma modalidad. La gramática es común a las dos.

@@ -47,7 +47,7 @@ function weakTenses(p) {
 }
 
 // La modalidad (general / marítimo) es la misma que elige la persona al entrar a Inglés.
-const listHref = (level, track) => `#/ingles/ensayos/${level}/${track || 'general'}`;
+const listHref = (level, track) => (track === 'marlins' ? '#/ingles/marlins' : `#/ingles/ensayos/${level}/${track || 'general'}`);
 
 function makeChallenge(p, level, track, avoidId) {
   const cfg = CHALLENGE[level];

@@ -32,6 +32,7 @@ export const CHALLENGE = {
 };
 
 import { MARITIME_ESSAYS } from './essays-maritime.js';
+import { MARLINS_ESSAYS } from './marlins.js';
 
 export const TRACKS = [
   { key: 'general', label: '🌎 Inglés general' },
@@ -122,4 +123,4 @@ const GENERAL_ESSAYS = [
     vocab: ['personal data', 'surveillance', 'consent', 'breach', 'algorithms', 'awareness', 'trade-off', 'regulate'] },
 ];
 
-export const ESSAYS = [...GENERAL_ESSAYS.map((e) => ({ ...e, track: 'general' })), ...MARITIME_ESSAYS];
+export const ESSAYS = [...GENERAL_ESSAYS.map((e) => ({ ...e, track: 'general' })), ...MARITIME_ESSAYS, ...MARLINS_ESSAYS];

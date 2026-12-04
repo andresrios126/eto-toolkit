@@ -766,7 +766,7 @@ export async function runLesson(root, opts) {
         ),
         note ? h('p', {}, note) : null,
         q.learn ? h('div', { class: 'learn-card' },
-          h('p', {}, h('b', {}, q.learn.en), ` = ${q.learn.es}`),
+          h('p', {}, h('b', {}, q.learn.en), q.learn.es ? ` = ${q.learn.es}` : ''),
           q.learn.def ? h('p', { class: 'small' }, q.learn.def) : null,
           q.learn.ex ? h('p', { class: 'small example' }, `“${q.learn.ex}”`) : null,
         ) : null,

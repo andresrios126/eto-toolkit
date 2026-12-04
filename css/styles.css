@@ -849,3 +849,7 @@ a.chip.active { color: var(--on-accent); }
 .admin-filter { display: flex; margin-bottom: 12px; }
 .admin-filter button { flex: 1; }
 .danger-link { color: var(--danger); margin-top: 8px; }
+.part-row { margin-bottom: 10px; }
+.review-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.review-item:last-child { border-bottom: 0; }
+.review-item p { margin: 4px 0; }

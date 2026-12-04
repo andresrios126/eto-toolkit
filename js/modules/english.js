@@ -10,6 +10,7 @@ import { runLesson, mc, makeMask, shuffle, pick, checkTyped } from './game.js';
 import { essayRoute, essaySummary } from './essay.js';
 import { skillsRoute, skillsSummary, SKILL_ROUTES } from './skills.js';
 import { getTrack, setTrack, trackChosen, TRACK_INFO } from './eng-track.js';
+import { marlinsRoute, marlinsSummary } from './marlins.js';
 
 const LEVELS = [[0, 'A1'], [150, 'A2'], [400, 'B1'], [800, 'B2'], [1400, 'C1'], [2200, 'C2']];
 
@@ -503,6 +504,7 @@ async function viewHome(root) {
   const done = TENSES.filter((t) => starsOf(p, t.id)).length;
   const next = TENSES.find((t) => !starsOf(p, t.id));
   const sk = await skillsSummary();
+  const mk = await marlinsSummary();
   const skillRow = (href, title, desc) => h('a', { class: 'term-row', href },
     h('span', { class: 'term-main' }, h('strong', {}, title), h('span', { class: 'muted' }, desc)), h('span', {}, '›'));
 
@@ -533,6 +535,8 @@ async function viewHome(root) {
       h('a', { class: 'btn btn-primary', href: '#/ingles/practica/mix' }, '⚡ Mixta'),
       h('a', { class: 'btn btn-secondary', href: '#/ingles/practica/quetiempo' }, '🕵️ ¿Qué tiempo es?'),
     ),
+    h('h2', { class: 'label' }, '⚓ Test Marlins'),
+    h('div', { class: 'list' }, skillRow('#/ingles/marlins', '⚓ Preparación Marlins', mk)),
     h('h2', { class: 'label' }, '🎯 Habilidades'),
     h('div', { class: 'list' },
       skillRow('#/ingles/dictado', '🎧 Listening · dictado', sk.dict),
@@ -730,6 +734,7 @@ export async function englishRoute(root, parts) {
   if (parts[0] === 'examen' && parts[1]) return viewExamIntro(root, parts[1]);
   if (parts[0] === 'repaso' && parts[1]) return viewReview(root, parts[1]);
   if (/^ensayo/.test(parts[0] || '')) return essayRoute(root, parts);
+  if (parts[0] === 'marlins') return marlinsRoute(root, parts.slice(1));
   if (SKILL_ROUTES.includes(parts[0])) return skillsRoute(root, parts);
   return viewHome(root);
 }

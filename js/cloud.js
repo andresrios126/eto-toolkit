@@ -204,7 +204,17 @@ function mergeEnglish(a = {}, b = {}) {
   }
   return { ...a, ...b, xp: Math.max(a.xp || 0, b.xp || 0), lessons: mergeStars(a.lessons, b.lessons), exams, reviews: { ...(a.reviews || {}), ...(b.reviews || {}) },
     essays: mergeEssays(a.essays, b.essays), essayBest: maxMap(a.essayBest, b.essayBest),
-    skills: mergeSkills(a.skills, b.skills), vocab: mergeVocab(a.vocab, b.vocab) };
+    skills: mergeSkills(a.skills, b.skills), vocab: mergeVocab(a.vocab, b.vocab), marlins: mergeMarlins(a.marlins, b.marlins) };
+}
+
+// Curso Marlins: mejores estrellas y notas de cada copia; del examen final, el intento más reciente.
+function mergeMarlins(a = {}, b = {}) {
+  const units = { ...(a.units || {}) };
+  for (const [k, v] of Object.entries(b.units || {})) units[k] = maxMap(units[k], v);
+  const fa = a.final || {}; const fb = b.final || {};
+  const last = (fa.last?.at || 0) >= (fb.last?.at || 0) ? fa.last : fb.last;
+  return { units, reviews: maxMap(a.reviews, b.reviews),
+    final: { best: Math.max(fa.best || 0, fb.best || 0), attempts: Math.max(fa.attempts || 0, fb.attempts || 0), ...(last ? { last } : {}) } };
 }
 
 // Mejores resultados de dictado, pronunciación y lectura: el mayor de cada copia.
