@@ -2,7 +2,13 @@ import { SHIP } from './data/ship.js';
 import { POWER } from './data/sys-power.js';
 import { PROP } from './data/sys-prop.js';
 import { OTHER } from './data/sys-other.js';
-import { DIAGRAMS, renderSvg, legendHtml } from './data/diagrams.js';
+import { DIAGRAMS as BASE_DIAGRAMS, renderSvg, legendHtml } from './data/diagrams.js';
+import { WIRING_DIAGRAMS, MOTOR_SECTIONS, PROTECTIONS } from './data/wiring.js';
+import { TESTS, TEST_CATS } from './data/tests.js';
+import { SENSORS } from './data/sensors.js';
+import { SYMBOL_GROUPS, DESIGNATIONS, NUMBERING, ANSI, READING } from './data/symbols.js';
+const DIAGRAMS = [...BASE_DIAGRAMS, ...WIRING_DIAGRAMS];
+const TEST = Object.fromEntries(TESTS.map((t) => [t.id, t]));
 import {
   CATS, FREQ, FREQ_ORDER, FREQ_DAYS, SRC, VOLTAGES, CURRENTS, COLORS, IP, IP_NOTE, FORMULAS,
   CLASS_NOTATIONS, SURVEYS, CHECKLISTS, STUDY, PHRASES,
@@ -89,6 +95,14 @@ function home() {
     ${tile('#/seguridad', '🦺', 'Seguridad eléctrica', 'LOTO, arco, DC')}
     ${tile('#/estudio', '📅', 'Plan de estudio', '4 semanas')}
   </div>
+  <div class="sec-title">Taller: medir, probar y conectar</div>
+  <div class="grid">
+    ${tile('#/pruebas', '🧪', 'Pruebas y mediciones', `${TESTS.length} instructivos paso a paso`)}
+    ${tile('#/sensores', '🎛️', 'Sensores e instrumentación', `${SENSORS.length} tipos: señal, conexión, prueba`)}
+    ${tile('#/simbolos', '🔣', 'Simbología eléctrica', 'Símbolos, códigos, cómo leer planos')}
+    ${tile('#/motores', '⚙️', 'Motores y conexiones', 'Estrella/triángulo, DOL, inversión, VFD')}
+    ${tile('#/protecciones', '🛡️', 'Protecciones y seguridades', 'Fusibles, breakers, L-S-I, enclavamientos')}
+  </div>
   <div class="sec-title">Sistemas del barco</div>
   <div class="list">${CATS.map((c) => {
     const n = SYSTEMS.filter((s) => s.cat === c.id);
@@ -112,12 +126,12 @@ function cat(id) {
 
 const TABS = [
   ['res', 'Resumen'], ['dia', 'Diagramas'], ['comp', 'Componentes'], ['pm', 'Preventivo'], ['fal', 'Fallas'],
-  ['insp', 'Inspección'], ['seg', 'Seguridad'], ['conf', 'Confirmar'], ['notas', 'Mis notas'], ['voc', 'Vocabulario'],
+  ['insp', 'Inspección'], ['seg', 'Seguridad'], ['conf', 'Confirmar'], ['notas', 'Mis notas'], ['voc', 'Vocabulario'], ['prue', 'Pruebas'],
 ];
 function system(id, tab) {
   const s = SYS[id]; if (!s) return notFound();
   setTitle(s.name.split(' (')[0]);
-  const has = { res: 1, dia: s.diagrams.length, comp: s.parts.length, pm: s.pm.length, fal: s.faults.length, insp: s.insp.length, seg: s.safety.length, conf: s.confirm.length, notas: 1, voc: s.vocab.length };
+  const has = { res: 1, dia: s.diagrams.length, comp: s.parts.length, pm: s.pm.length, fal: s.faults.length, insp: s.insp.length, seg: s.safety.length, conf: s.confirm.length, notas: 1, voc: s.vocab.length, prue: TESTS.filter((x) => x.sys.includes(s.id)).length };
   const t = has[tab] ? tab : 'res';
   let body = '';
   if (t === 'res') {
@@ -141,6 +155,8 @@ function system(id, tab) {
   } else if (t === 'notas') {
     const notes = store.get('notes', {});
     body = `<textarea id="note" placeholder="Tus notas, valores medidos, ubicaciones, trucos…">${esc(notes[s.id] || '')}</textarea><p class="muted small">Se guarda automáticamente.</p>`;
+  } else if (t === 'prue') {
+    body = `<p class="muted small">Instructivos de medición y prueba aplicables a este sistema.</p><div class="list">${TESTS.filter((x) => x.sys.includes(s.id)).map((x) => row(`#/prueba/${x.id}`, x.icon, x.t, x.when)).join('')}</div>`;
   } else if (t === 'voc') {
     body = `<table class="tbl plain">${s.vocab.map(([en, es]) => `<tr><td><b>${esc(en)}</b></td><td>${esc(es)}</td></tr>`).join('')}</table>`;
   }
@@ -430,6 +446,12 @@ function buildIndex() {
   idx.push({ t: 'Colores de cables, lámparas, tuberías', ic: '🎨', h: '#/colores', x: JSON.stringify(COLORS) });
   CLASS_NOTATIONS.forEach(([a, b]) => idx.push({ t: a, ic: '🏷️', h: '#/insp', x: `${a} ${b}` }));
   PHRASES.forEach(([en, es]) => idx.push({ t: en, ic: '🗣️', h: '#/vocab', x: `${en} ${es}` }));
+  TESTS.forEach((x) => idx.push({ t: x.t, ic: '🧪', h: `#/prueba/${x.id}`, x: [x.t, x.when, ...x.tools, ...x.steps, ...x.accept.flat(), ...x.tips].join(' · ') }));
+  SENSORS.forEach((x) => idx.push({ t: x.t, ic: '🎛️', h: `#/sensores#${x.id}`.replace('#/sensores#', '#/sensores?s='), x: [x.t, x.signal, x.wiring, x.where, x.principle, ...x.faults].join(' · ') }));
+  SYMBOL_GROUPS.forEach((g) => g.items.forEach(([n, , d]) => idx.push({ t: `Símbolo: ${n}`, ic: '🔣', h: '#/simbolos', x: `${n} ${d}` })));
+  [...DESIGNATIONS, ...NUMBERING, ...ANSI].forEach(([a, b]) => idx.push({ t: `${a}: ${b}`, ic: '🔣', h: '#/simbolos', x: `${a} ${b}` }));
+  MOTOR_SECTIONS.forEach((m) => idx.push({ t: m.t, ic: '⚙️', h: '#/motores', x: [...(m.txt || []), ...(m.table || []).flat()].join(' ') }));
+  PROTECTIONS.forEach((m) => idx.push({ t: m.t, ic: '🛡️', h: '#/protecciones', x: [...(m.txt || []), ...(m.table || []).flat()].join(' ') }));
   SHIP.groups.forEach((g) => g.rows.forEach(([k, v]) => idx.push({ t: `${k}: ${v}`, ic: '🚢', h: '#/ficha', x: `${g.title} ${k} ${v}` })));
   const notes = store.get('notes', {});
   Object.entries(notes).forEach(([id, n]) => n && SYS[id] && idx.push({ t: `Mis notas: ${SYS[id].name}`, ic: '📝', h: `#/s/${id}?t=notas`, x: n }));
@@ -469,7 +491,97 @@ function settingsView() {
     <div class="card"><b>Imprimir / PDF</b><p class="muted small">En cualquier pantalla usa Compartir → Imprimir del navegador para guardar un PDF.</p></div>
     <div class="card"><b>Sin internet</b><p class="muted small">Después de abrirla una vez con internet, la app funciona totalmente offline. En iPhone: Safari → Compartir → "Agregar a pantalla de inicio".</p><p class="small" id="swstate"></p></div>
     <div class="card"><b>Borrar mis datos</b><div class="btns"><button class="btn danger" id="wipe">Borrar todo</button></div></div>
-    <p class="muted small">ECO 10 · Guía ETO · v1.0 · Datos de la especificación HEA ECO 10 Rev. 01 (20/01/2026) y de la guía de estudio del 06/12/2026.</p>`;
+    <p class="muted small">ECO 10 · Guía ETO · v1.1 · Datos de la especificación HEA ECO 10 Rev. 01 (20/01/2026) y de la guía de estudio del 06/12/2026.</p>`;
+}
+
+// ---------- Pruebas y mediciones ----------
+function bindFilter(inputId, sel) {
+  const f = document.getElementById(inputId);
+  if (f) f.addEventListener('input', () => { const t = norm(f.value); document.querySelectorAll(sel).forEach((d) => { d.hidden = t && !norm(d.dataset.ft).includes(t); }); });
+}
+function testsIndex() {
+  setTitle('Pruebas y mediciones');
+  return `<h2>🧪 Pruebas y mediciones</h2>
+    <p class="muted small">Instructivos paso a paso: herramientas, seguridad, procedimiento, valores de aceptación y registro de tus lecturas. Los valores son típicos: el manual del fabricante y el PMS del barco mandan.</p>
+    <div class="note danger small">Antes de cualquier medición sin tensión: <a href="#/prueba/vat">verificar ausencia de tensión (VAT)</a> y <a href="#/check/antes">checklist antes de trabajar</a>.</div>
+    <input type="search" id="tfilter" placeholder="Filtrar: megger, PT100, 4–20, diodos, batería…">
+    <div id="tlist">${TEST_CATS.map((c) => `<div data-ft="${esc(norm(c.name + ' ' + TESTS.filter((x) => x.cat === c.id).map((x) => x.t + ' ' + x.when).join(' ')))}"><div class="sec-title">${c.icon} ${esc(c.name)}</div><div class="list">${TESTS.filter((x) => x.cat === c.id).map((x) => `<div data-ft="${esc(norm(x.t + ' ' + x.when + ' ' + x.steps.join(' ')))}">${row(`#/prueba/${x.id}`, x.icon, x.t, x.when)}</div>`).join('')}</div></div>`).join('')}</div>`;
+}
+function testView(id) {
+  const x = TEST[id]; if (!x) return notFound();
+  setTitle('Prueba');
+  const recs = (store.get('meas', {})[id] || []).slice().reverse();
+  const cat = TEST_CATS.find((c) => c.id === x.cat);
+  return `<h2>${x.icon} ${esc(x.t)}</h2><div class="muted small">${cat ? cat.icon + ' ' + esc(cat.name) : ''}</div>
+    <div class="note"><b>Cuándo:</b> ${esc(x.when)}</div>
+    ${x.sys.length ? `<div style="margin:6px 0">${x.sys.filter((s) => SYS[s]).map((s) => `<a class="tag" href="#/s/${s}">${SYS[s].icon} ${esc(SYS[s].name.split(' (')[0])}</a>`).join('')}</div>` : ''}
+    <h3>🧰 Herramientas</h3>${list(x.tools)}
+    ${x.safety.length ? `<h3>🦺 Seguridad</h3><div class="note danger">${list(x.safety)}</div>` : ''}
+    <h3>📋 Procedimiento</h3><ol>${x.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+    <h3>✅ Valores de aceptación</h3><div class="card scroll-x"><table class="tbl">${x.accept.map(([a, b]) => `<tr><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</table></div>
+    ${x.tips.length ? `<h3>💡 Consejos</h3>${list(x.tips)}` : ''}
+    ${(x.dia || []).map((d) => diagramCard(d)).join('')}
+    ${x.record.length ? `<h3>📝 Registrar lectura</h3>
+      <form id="measform" class="card">
+        <div class="two"><div><label class="f">Fecha</label><input type="date" name="date" value="${today()}"></div><div><label class="f">Equipo / tag</label><input type="text" name="equip" placeholder="Ej. DG2, bomba FW 1"></div></div>
+        <div class="two">${x.record.map((f, i) => `<div><label class="f">${esc(f)}</label><input type="text" name="v${i}" inputmode="decimal"></div>`).join('')}</div>
+        <label class="f">Observaciones</label><input type="text" name="note">
+        <div class="btns"><button class="btn primary" type="submit">Guardar lectura</button></div>
+      </form>
+      ${recs.length ? `<h3>Historial (${recs.length})</h3><div class="card scroll-x"><table class="tbl plain"><tr><th>Fecha</th><th>Equipo</th>${x.record.map((f) => `<th>${esc(f)}</th>`).join('')}<th></th></tr>
+        ${recs.map((r) => `<tr><td>${fmtDate(r.date)}</td><td>${esc(r.equip)}</td>${x.record.map((_, i) => `<td>${esc(r.v[i] || '')}</td>`).join('')}<td><button class="iconbtn" style="width:30px;height:30px;font-size:.9rem" data-measdel="${r.id}" aria-label="Borrar">🗑️</button></td></tr>${r.note ? `<tr><td></td><td colspan="${x.record.length + 2}" class="muted small">${esc(r.note)}</td></tr>` : ''}`).join('')}</table></div>` : ''}` : ''}`;
+}
+function bindTest(id) {
+  const form = document.getElementById('measform');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form); const all = store.get('meas', {});
+    const rec = { id: Date.now().toString(36), date: fd.get('date'), equip: fd.get('equip').trim(), note: fd.get('note').trim(), v: TEST[id].record.map((_, i) => fd.get('v' + i).trim()) };
+    (all[id] = all[id] || []).push(rec); store.set('meas', all); toast('Lectura guardada'); route();
+  });
+  $app.querySelectorAll('[data-measdel]').forEach((b) => b.addEventListener('click', () => {
+    if (!confirm('¿Borrar esta lectura?')) return;
+    const all = store.get('meas', {}); all[id] = (all[id] || []).filter((r) => r.id !== b.dataset.measdel); store.set('meas', all); route();
+  }));
+}
+
+// ---------- Sensores ----------
+function sensorsView() {
+  setTitle('Sensores');
+  return `<h2>🎛️ Sensores e instrumentación</h2>
+    <p class="muted small">Qué mide cada sensor, su señal, cómo se conecta, dónde está en el barco, cómo probarlo y sus fallas típicas.</p>
+    <div class="btns"><a class="btn" href="#/d/loop420">Lazo 4–20 mA</a><a class="btn" href="#/d/pnpnpn">PNP / NPN</a><a class="btn" href="#/d/pt100w">PT100 2/3/4 hilos</a></div>
+    ${SENSORS.map((x) => `<details class="fault" id="sen-${x.id}"><summary class="plain">${x.icon} ${esc(x.t)}</summary><div class="body">
+      <table class="tbl"><tr><td>Señal</td><td>${esc(x.signal)}</td></tr><tr><td>Conexión</td><td>${esc(x.wiring)}</td></tr><tr><td>Dónde</td><td>${esc(x.where)}</td></tr><tr><td>Principio</td><td>${esc(x.principle)}</td></tr></table>
+      <h4>Fallas típicas</h4>${list(x.faults)}
+      <div class="btns">${x.test && TEST[x.test] ? `<a class="btn primary" href="#/prueba/${x.test}">🧪 ${esc(TEST[x.test].t)}</a>` : ''}${x.dia ? `<a class="btn" href="#/d/${x.dia}">📐 Diagrama</a>` : ''}</div>
+    </div></details>`).join('')}`;
+}
+
+// ---------- Simbología ----------
+function symbolsView() {
+  setTitle('Simbología');
+  const tbl = (rows) => `<div class="card scroll-x"><table class="tbl">${rows.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('')}</table></div>`;
+  return `<h2>🔣 Simbología eléctrica</h2>
+    <p class="muted small">Símbolos estilo IEC 60617, los más usados en planos europeos y asiáticos. Cada fabricante tiene su hoja de leyenda al inicio del plano: compárala.</p>
+    <div class="tabs">${SYMBOL_GROUPS.map((g, i) => `<button data-jump="sg${i}">${esc(g.t)}</button>`).join('')}<button data-jump="sg-des">Designaciones</button><button data-jump="sg-num">Numeración</button><button data-jump="sg-ansi">Códigos ANSI</button><button data-jump="sg-read">Leer planos</button></div>
+    ${SYMBOL_GROUPS.map((g, i) => `<h3 id="sg${i}">${esc(g.t)}</h3><div class="symgrid">${g.items.map(([n, svg, d]) => `<div class="sym">${svg}<b>${esc(n)}</b><small>${esc(d)}</small></div>`).join('')}</div>`).join('')}
+    <h3 id="sg-des">Letras de designación (IEC 81346)</h3><p class="muted small">Ej.: -Q1 interruptor, -K3 contactor, -F2 térmico, -M1 motor, -X1:5 borne 5 de la regleta X1.</p>${tbl(DESIGNATIONS)}
+    <h3 id="sg-num">Numeración de contactos y bornes</h3>${tbl(NUMBERING)}
+    <h3 id="sg-ansi">Códigos de protección ANSI (relés)</h3>${tbl(ANSI)}
+    <h3 id="sg-read">Cómo leer un plano eléctrico</h3>${tbl(READING)}
+    <div class="btns"><a class="btn" href="#/d/dol">📐 Ejemplo: arranque directo con mando</a></div>`;
+}
+
+// ---------- Secciones (motores, protecciones) ----------
+function sectionsView(title, icon, secs) {
+  setTitle(title);
+  return `<h2>${icon} ${esc(title)}</h2>
+    ${secs.map((m) => `<div class="card"><h3 style="margin-top:0">${m.icon} ${esc(m.t)}</h3>
+      ${m.txt ? list(m.txt) : ''}
+      ${m.table ? `<div class="scroll-x"><table class="tbl">${m.table.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('')}</table></div>` : ''}
+      ${m.dia ? diagramCard(m.dia) : ''}</div>`).join('')}
+    <div class="btns"><a class="btn" href="#/pruebas">🧪 Pruebas y mediciones</a><a class="btn" href="#/simbolos">🔣 Simbología</a></div>`;
 }
 
 function notFound() { setTitle(''); return '<p>No encontrado.</p><a class="btn" href="#/">Inicio</a>'; }
@@ -500,6 +612,12 @@ function route() {
     case 'vocab': html = vocabView(); break;
     case 'seguridad': html = safetyView(); break;
     case 'estudio': html = studyView(); break;
+    case 'pruebas': html = testsIndex(); break;
+    case 'prueba': html = testView(b); break;
+    case 'sensores': html = sensorsView(q.get('s')); break;
+    case 'simbolos': html = symbolsView(); break;
+    case 'motores': html = sectionsView('Motores y conexiones', '⚙️', MOTOR_SECTIONS); break;
+    case 'protecciones': html = sectionsView('Protecciones y seguridades', '🛡️', PROTECTIONS); break;
     case 'buscar': html = searchView(q.get('q') || ''); break;
     case 'ajustes': html = settingsView(); break;
     default: html = notFound();
@@ -516,6 +634,7 @@ function bind(a, b, q) {
     history.replaceState(null, '', `#/s/${b}?t=${el.dataset.tab}`); route();
     const tabs = $app.querySelector('.tabs'); tabs?.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }));
+  $app.querySelectorAll('[data-jump]').forEach((el) => el.addEventListener('click', () => { const t = document.getElementById(el.dataset.jump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' }); }));
   $app.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', () => { history.replaceState(null, '', el.dataset.go); route(); }));
   $app.querySelectorAll('[data-pm]').forEach((el) => el.addEventListener('change', () => {
     const pm = store.get('pm', {});
@@ -552,6 +671,9 @@ function bind(a, b, q) {
     const u = new SpeechSynthesisUtterance(el.dataset.say); u.lang = 'en-GB'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u);
   }));
   if (a === 'calc') bindCalc();
+  if (a === 'prueba') bindTest(b);
+  if (a === 'pruebas') bindFilter('tfilter', '#tlist [data-ft]');
+  if (a === 'sensores' && q.get('s')) document.getElementById('sen-' + q.get('s'))?.setAttribute('open', '');
   if (a === 'buscar') {
     const qi = document.getElementById('q'); let t;
     qi.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(null, '', `#/buscar?q=${encodeURIComponent(qi.value)}`); runSearch(qi.value); }, 150); });

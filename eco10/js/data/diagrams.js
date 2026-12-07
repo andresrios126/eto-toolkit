@@ -402,3 +402,5 @@ export function legendHtml(d) {
   if (!d.legend.length) return '';
   return `<div class="legend">${d.legend.map((k) => `<span><i style="background:var(${LEG[k][0]})"></i>${LEG[k][1]}</span>`).join('')}</div>`;
 }
+
+export { T, B, L, A, C, BRK, TX, HB, VL, HL, esc };

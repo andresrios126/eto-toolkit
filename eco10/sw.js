@@ -1,6 +1,6 @@
 // Service worker de ECO 10 · Guía ETO: guarda toda la app para usarla sin internet.
 // Al cambiar cualquier archivo, sube CACHE_VERSION.
-const CACHE_VERSION = 'eco10-guia-v1.0.0';
+const CACHE_VERSION = 'eco10-guia-v1.1.0';
 const ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,10 @@ const ASSETS = [
   './js/data/sys-other.js',
   './js/data/diagrams.js',
   './js/data/reference.js',
+  './js/data/tests.js',
+  './js/data/sensors.js',
+  './js/data/symbols.js',
+  './js/data/wiring.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
