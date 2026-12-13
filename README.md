@@ -44,6 +44,7 @@ Aplicación web progresiva (PWA) en español para **Electro-Technical Officers**
 - Después de cada respuesta de práctica aparece una ficha con la oración completa y su traducción, o las tres formas del verbo con su traducción.
 
 - 📍 AT · ON · IN: preposiciones de tiempo y lugar con dibujos, audio y práctica.
+- 🧩 Phrasal verbs: 170 verbos por temas con ejemplos, buscador y práctica.
 
 ### 📖 Diccionario al mantener presionado
 - En cualquier pantalla, **mantén presionada una palabra en inglés 1,5 s** y aparece un globo con su significado en español, su forma base (went → go, studied → study) y, si forma parte de un término técnico, el término completo ("bow thruster": hélice de proa). Botón 🔊 para escucharla.

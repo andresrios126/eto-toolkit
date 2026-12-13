@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## v3.19.0 — Phrasal verbs
+- Nueva sección **🧩 Phrasal verbs** en Inglés: qué son, los 3 tipos (separable, inseparable y sin objeto) y dónde va el objeto (turn it off, ✖ turn off it), qué suele significar cada partícula (up, down, on, off, out, in, back, over, away) y cómo usarlos.
+- Lista de **170 phrasal verbs** en 8 temas (vida diaria, trabajo, comunicación, personas, problemas y averías, viajes, a bordo y técnicos, estudio y dinero), cada uno con significado, tipo, ejemplo con audio y traducción, y buscador en inglés o español.
+- Práctica por tema o de todos (12 preguntas): qué significa, cómo se dice en inglés y completar la partícula en una frase. Las opciones evitan respuestas que también serían correctas.
+
 ## v3.18.0 — AT · ON · IN
 - Nueva sección **📍 AT · ON · IN** en Inglés: cuándo usar cada preposición, con pestañas de **⏰ tiempo** (hora → día → mes/año) y **📍 lugar** (punto → superficie → dentro), dibujos, reglas, ejemplos con audio, casos sin preposición (next, last, every, tomorrow) y errores comunes de hispanohablantes.
 - Práctica de 12 ejercicios con explicación en cada respuesta (53 frases). Con ⚓ inglés marítimo salen ejemplos de a bordo: on deck, on the bridge, at sea, at anchor, on channel 16…

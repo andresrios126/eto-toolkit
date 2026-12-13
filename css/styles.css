@@ -930,3 +930,18 @@ a.chip.active { color: var(--on-accent); }
 .prep-card.prep-on { border-left-color: var(--primary); }
 .prep-card.prep-in { border-left-color: var(--ok); }
 .prep-word { display: inline-block; min-width: 44px; text-align: center; padding: 2px 8px; border-radius: 8px; background: var(--surface-2); color: var(--primary-ink); font-weight: 900; }
+
+/* Phrasal verbs */
+.pv-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.pv-row { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.pv-head { display: flex; gap: 10px; align-items: flex-start; }
+.pv-main strong { font-size: 16px; }
+.pv-ex { margin: 6px 0 0; font-size: 14px; }
+.pv-tag { font-size: 11px; vertical-align: 2px; }
+.pv-tag.pv-s { color: var(--accent); }
+.pv-tag.pv-i { color: var(--primary-ink); }
+.pv-tag.pv-n { color: var(--ok-ink); }
+.pv-formula { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 800; margin: 10px 0; flex-wrap: wrap; }
+.pv-formula span { background: var(--surface-2); border-radius: 10px; padding: 4px 12px; }
+.pv-formula .pv-part { color: var(--accent); }
+.pv-formula .pv-res { color: var(--primary-ink); }

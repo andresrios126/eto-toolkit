@@ -26,7 +26,7 @@ import { DIAGRAMS } from './data/diagrams.js';
 import { adminRoute, adminHomeLink } from './modules/admin.js';
 import { metersRoute } from './modules/meters.js';
 
-const APP_VERSION = '3.18.0';
+const APP_VERSION = '3.19.0';
 
 const MODULES = [
   { key: 'juego', icon: '🎮', title: 'Juego', desc: 'Opción múltiple y escritura', cls: 'tile-game' },
