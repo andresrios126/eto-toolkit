@@ -24,8 +24,9 @@ import { TERMS } from './data/glossary.js';
 import { FAULTS } from './data/faults.js';
 import { DIAGRAMS } from './data/diagrams.js';
 import { adminRoute, adminHomeLink } from './modules/admin.js';
+import { metersRoute } from './modules/meters.js';
 
-const APP_VERSION = '3.16.1';
+const APP_VERSION = '3.18.0';
 
 const MODULES = [
   { key: 'juego', icon: '🎮', title: 'Juego', desc: 'Opción múltiple y escritura', cls: 'tile-game' },
@@ -33,6 +34,7 @@ const MODULES = [
   { key: 'simulacro', icon: '🎙️', title: 'Simulacro', desc: 'Entrevista completa con tiempo', cls: 'tile-mock' },
   { key: 'glosario', icon: '📖', title: 'Glosario', desc: `${TERMS.length} términos EN ↔ ES`, cls: 'tile-gloss' },
   { key: 'fallas', icon: '🔧', title: 'Fallas', desc: `${FAULTS.length} casos de diagnóstico`, cls: 'tile-fault' },
+  { key: 'mediciones', icon: '📏', title: 'Mediciones', desc: 'Multímetro, pinza, colores y potencia', cls: 'tile-meas' },
   { key: 'guia', icon: '🧭', title: 'Guía visual', desc: `${DIAGRAMS.length} diagramas de referencia`, cls: 'tile-guide' },
   { key: 'ingles', icon: '', svg: UK_FLAG, title: 'Inglés', desc: 'General o marítimo, A1–C1', cls: 'tile-eng' },
   { key: 'ingles/marlins', icon: '⚓', title: 'Test Marlins', desc: '21 unidades y examen final', cls: 'tile-marlins' },
@@ -409,6 +411,7 @@ async function route() {
     else if (mod === 'fallas') cleanup = await faultsRoute(root, rest);
     else if (mod === 'guia') cleanup = await guideRoute(root, rest);
     else if (mod === 'simulacro') cleanup = await mockRoute(root, rest);
+    else if (mod === 'mediciones') cleanup = await metersRoute(root, rest);
     else if (mod === 'ingles') cleanup = await englishRoute(root, rest);
     else if (mod === 'ranking') cleanup = await rankingRoute(root, rest);
     else if (mod === 'mejoras') await adminRoute(root);

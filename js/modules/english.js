@@ -11,6 +11,7 @@ import { essayRoute, essaySummary } from './essay.js';
 import { skillsRoute, skillsSummary, SKILL_ROUTES } from './skills.js';
 import { getTrack, setTrack, trackChosen, TRACK_INFO } from './eng-track.js';
 import { marlinsRoute, marlinsSummary } from './marlins.js';
+import { prepRoute } from './prepositions.js';
 
 const LEVELS = [[0, 'A1'], [150, 'A2'], [400, 'B1'], [800, 'B2'], [1400, 'C1'], [2200, 'C2']];
 
@@ -539,6 +540,11 @@ async function viewHome(root) {
       h('a', { class: 'btn btn-primary', href: '#/ingles/practica/mix' }, '⚡ Mixta'),
       h('a', { class: 'btn btn-secondary', href: '#/ingles/practica/quetiempo' }, '🕵️ ¿Qué tiempo es?'),
     ),
+    h('h2', { class: 'label' }, '📍 Preposiciones'),
+    h('div', { class: 'list' },
+      h('a', { class: 'term-row', href: '#/ingles/preposiciones' },
+        h('span', { class: 'term-main' }, h('strong', {}, 'AT · ON · IN'), h('span', { class: 'muted' }, 'Cuándo usar cada una: tiempo y lugar')),
+        h('span', { class: 'stars' }, starStr(starsOf(p, 'atonin'))))),
     h('h2', { class: 'label' }, '🎯 Habilidades'),
     h('div', { class: 'list' },
       skillRow('#/ingles/dictado', '🎧 Listening · dictado', sk.dict),
@@ -737,6 +743,10 @@ export async function englishRoute(root, parts) {
   if (parts[0] === 'repaso' && parts[1]) return viewReview(root, parts[1]);
   if (/^ensayo/.test(parts[0] || '')) return essayRoute(root, parts);
   if (parts[0] === 'marlins') return marlinsRoute(root, parts.slice(1));
+  if (parts[0] === 'preposiciones') {
+    const p = await getProgress();
+    return prepRoute(root, parts.slice(1), { stars: starsOf(p, 'atonin'), record: (r) => record('atonin', r) });
+  }
   if (SKILL_ROUTES.includes(parts[0])) return skillsRoute(root, parts);
   return viewHome(root);
 }

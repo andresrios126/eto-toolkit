@@ -43,6 +43,8 @@ Aplicación web progresiva (PWA) en español para **Electro-Technical Officers**
 - **🎯 Reto recomendado**: según tu nivel y tus errores, la app te propone un tema con tiempos verbales y palabras obligatorias (se marcan en verde al usarlas) y los califica.
 - Después de cada respuesta de práctica aparece una ficha con la oración completa y su traducción, o las tres formas del verbo con su traducción.
 
+- 📍 AT · ON · IN: preposiciones de tiempo y lugar con dibujos, audio y práctica.
+
 ### 📖 Diccionario al mantener presionado
 - En cualquier pantalla, **mantén presionada una palabra en inglés 1,5 s** y aparece un globo con su significado en español, su forma base (went → go, studied → study) y, si forma parte de un término técnico, el término completo ("bow thruster": hélice de proa). Botón 🔊 para escucharla.
 - Se cierra al tocar cualquier otra parte. Funciona sin internet (diccionario de ~850 palabras + glosario técnico + verbos).
@@ -64,6 +66,11 @@ Aplicación web progresiva (PWA) en español para **Electro-Technical Officers**
 - **21 casos** de generadores, cuadros, motores, thrusters/VFD, DP, automatización, navegación, baterías/UPS y cubierta.
 - Cada caso: síntoma, causas posibles, pasos de diagnóstico, solución y **cómo contarlo en inglés en la entrevista** (con voz y traducción).
 - **➕ Mis casos**: agrega las fallas que tú resolviste; también aparecen en el juego.
+
+### 📏 Mediciones eléctricas y herramientas
+- Multímetro interactivo, instrumentos (pinza, megger, detector, secuencímetro), cómo medir cada magnitud y falla a tierra.
+- Editor de código de colores de resistencias (4/5/6 bandas) y valor → colores.
+- Calculadoras: serie/paralelo, estrella/triángulo, potencia con pinza (kW, kVA, HP, desequilibrio, % de carga) y ley de Ohm. Quiz con XP.
 
 ### 🧭 Guía visual
 - **📚 Curso K-Pos**: 9 unidades con resumen, diagramas y preguntas, y una evaluación final de 20 preguntas.

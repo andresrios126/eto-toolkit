@@ -1,5 +1,19 @@
 # Historial de cambios
 
+## v3.18.0 — AT · ON · IN
+- Nueva sección **📍 AT · ON · IN** en Inglés: cuándo usar cada preposición, con pestañas de **⏰ tiempo** (hora → día → mes/año) y **📍 lugar** (punto → superficie → dentro), dibujos, reglas, ejemplos con audio, casos sin preposición (next, last, every, tomorrow) y errores comunes de hispanohablantes.
+- Práctica de 12 ejercicios con explicación en cada respuesta (53 frases). Con ⚓ inglés marítimo salen ejemplos de a bordo: on deck, on the bridge, at sea, at anchor, on channel 16…
+
+## v3.17.0 — Mediciones eléctricas y herramientas
+- Nueva sección **📏 Mediciones** en el inicio.
+- 🔢 **Multímetro interactivo**: eliges la función (tensión AC/DC, resistencia, continuidad, diodo, corriente) y se ve el selector, en qué borne va cada punta, una lectura de ejemplo, el dibujo de cómo conectarlo y los pasos.
+- 🛠️ **Instrumentos**: multímetro, pinza amperimétrica, megger, detector de tensión, secuencímetro y termografía, con uso, precauciones y categorías CAT.
+- 📏 **Cómo medir**: tensión (paralelo), corriente (serie o pinza en un solo conductor), resistencia, aislamiento y falla a tierra a bordo, con dibujos y valores típicos.
+- 🎨 **Código de colores**: editor de resistencias de 4, 5 y 6 bandas (toca los colores y ves el valor, la tolerancia y el rango) y valor → colores (4k7, 220, 1M…).
+- 🔗 **Conexiones**: calculadora de serie y paralelo con dibujo, tensión, corriente y potencia en cada resistencia; estrella y triángulo con la caja de bornes y cómo medir un motor trifásico.
+- ⚡ **Potencia con pinza**: con la tensión y la corriente de cada fase calcula kW, kVA, kVAR, HP en el eje, desequilibrio entre fases y % de carga respecto a la placa; y al revés, la corriente que debería consumir un equipo.
+- Ω **Ley de Ohm** con dos datos cualquiera, y 🎯 **quiz** que suma XP y racha.
+
 ## v3.16.0 — Preparación para el test Marlins
 - Nueva sección **⚓ Preparación Marlins** en Inglés: 21 unidades en 3 partes, siguiendo el temario de un curso elemental de inglés para marinos (presentarse, el trabajo, el barco, seguridad, cartas, direcciones, tiempo libre, acciones a bordo, comedor, emergencias, provisiones, comparar buques, personas, el tiempo, viajes pasados, incidentes, lesiones, mantenimiento, mensajes abreviados, mensajes y estilo indirecto, planes futuros).
 - Cada unidad: explicación de gramática, ejemplos con audio, 12 palabras de vocabulario con ejemplo, 🎮 juego de vocabulario (significado, traducción, escritura y escucha) y ✏️ ejercicios con explicación.
