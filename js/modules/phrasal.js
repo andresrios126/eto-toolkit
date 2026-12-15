@@ -82,7 +82,7 @@ function viewHome(root, stars) {
     h('section', { class: 'card' },
       h('h3', {}, '💡 Cómo usarlos'),
       h('ul', { class: 'steps' },
-        h('li', {}, 'Se conjugan normal; solo cambia el verbo: I get up · he gets up · I got up · I'm getting up.'),
+        h('li', {}, 'Se conjugan normal; solo cambia el verbo: I get up · he gets up · I got up · I am getting up.'),
         h('li', {}, 'La partícula no cambia nunca: broke down, picked up, set off.'),
         h('li', {}, 'Son muy habituales al hablar. En textos formales a veces se usa un verbo de una palabra: put off = postpone, find out = discover, carry out = perform.'),
         h('li', {}, 'Muchos tienen varios significados: take off = quitarse (ropa) y despegar (avión). Fíjate en el contexto.'))),
